@@ -11,7 +11,10 @@ class pagamento {
 
   valorInvalido() {
     if (this.valor < 1) {
-      console.log("Valor insuficiente");
+      document.getElementById("insuficiente").textContent =
+        "⚠️ Valor insuficiente! Mínimo: R$ 1,00";
+      document.getElementById("insuficiente").style.display = "block";
+      document.getElementById("insuficiente").style.color = "red";
     }
   }
 
@@ -27,6 +30,7 @@ class pagamento {
   }
 
   precoPorTempo(timeOne, timeTwo, timeThree) {
+    document.getElementById("insuficiente").style.display = "none";
     if (this.valor >= 3) {
       this.imputSaida(timeThree);
       this.troco(3);
